@@ -49,6 +49,13 @@ public class Leaderboard
         return copy;
     }
 
+    public List<Player> SortByWins()
+    {
+        List<Player> copy = new List<Player>(players);
+        copy.Sort(new WinsComparer());
+        return copy;
+    }
+
     // ------------------------------------------------------------ Task 3
     /// <summary>
     /// Gives every player a Rank from the points order. Equal points share a rank (1, 2, 3, 3, 5).
@@ -168,3 +175,5 @@ public class Leaderboard
         return result;
     }
 }
+
+

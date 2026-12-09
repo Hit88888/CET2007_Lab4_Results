@@ -53,13 +53,14 @@ public class ResultsApp
             ConsoleUI.ShowHeader("Main Menu > View and sort");
             ConsoleUI.ShowMenu(new string[]
             {
-                "1. By name (A-Z)",
-                "2. Leaderboard by points",
-                "3. By tier (Platinum first)",
-                "4. By last match (newest first)",
-                "0. Back to Main Menu"
+            "1. By name (A-Z)",
+            "2. Leaderboard by points",
+            "3. By tier (Platinum first)",
+            "4. By last match (newest first)",
+            "5. By wins (most first)",
+            "0. Back to Main Menu"
             });
-            switch (InputValidator.ReadMenuChoice(4))
+            switch (InputValidator.ReadMenuChoice(5))
             {
                 case 1:
                     ShowList("View and sort > By name", "Players by name (A-Z)", board.SortByName());
@@ -72,6 +73,9 @@ public class ResultsApp
                     break;
                 case 4:
                     ShowList("View and sort > By last match", "Players by last match (newest first)", board.SortByDate());
+                    break;
+                case 5:
+                    ShowList("View and sort > By wins", "Players by wins (most first)", board.SortByWins());
                     break;
                 case 0:
                     back = true;

@@ -52,3 +52,15 @@ public class DateComparer : IComparer<Player>
         return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
     }
 }
+// sort by wins
+public class WinsComparer : IComparer<Player>
+{
+    public int Compare(Player a, Player b)
+    {
+        int result = b.Wins.CompareTo(a.Wins);
+        if (result != 0)
+            return result;
+
+        return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
+    }
+}
