@@ -55,7 +55,14 @@ public class Leaderboard
     /// </summary>
     private void AssignRanks()
     {
-        // TODO (Task 3)
+        List<Player> ordered = SortByPoints();
+        for (int i = 0; i < ordered.Count; i++)
+        {
+            if (i > 0 && ordered[i].Points == ordered[i - 1].Points)
+                ordered[i].Rank = ordered[i - 1].Rank;
+            else
+                ordered[i].Rank = i + 1;
+        }
     }
 
     // ------------------------------------------------------------ Searching
